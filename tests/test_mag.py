@@ -375,3 +375,16 @@ def test_preview_email_kept_when_site_refuses(monkeypatch):
     body = f.from_email({"origin": "email", "message_id": "x", "url": "https://toddbaratz.substack.com/p/real-intimacy"})
     assert "Everyone wants connection" in body
     assert len(calls) == 1  # a 403 is final: no second attempt via the API
+
+
+def test_paid_preview_with_footer_is_flagged():
+    from mag.gmail import is_preview
+
+    html = (
+        '<div class="body markup"><p>We tend to think we need to feel good in order to experience pleasure at all.</p>'
+        "<p>And our ability to move between them has a lot to do with how we understand ourselves...</p></div>"
+        '<div class="paywall paywall-white-background" data-testid="paywall"><h2>Continue reading this post for free in the Substack app</h2></div>'
+        "<p>© 2026 Todd Baratz, 652 Hudson Street, New York, NY 10014 Unsubscribe</p>"
+    )
+    assert is_preview(html)
+    assert is_preview(html.replace('data-testid="paywall"', "").replace("paywall paywall-white-background", "x"))

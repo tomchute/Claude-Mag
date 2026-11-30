@@ -44,6 +44,7 @@ def _html_part(msg: EmailMessage) -> str:
 INVISIBLE = re.compile("[\u034f\u00ad\u200b-\u200d\u2060\ufeff]")
 # Inline styles that hide an element: the preheader block, tracking stubs.
 HIDDEN = re.compile(r"display\s*:\s*none|max-height\s*:\s*0|mso-hide\s*:\s*all|visibility\s*:\s*hidden", re.I)
+PAYWALL_TEXT = re.compile(r"continue reading this post for free|claim my free post|upgrade to paid|this post is for paid subscribers", re.I)
 SUMMARY_MIN_WORDS = 8  # paragraphs shorter than this are bylines, dates, buttons
 
 
@@ -78,7 +79,14 @@ def is_preview(html: str) -> bool:
     if not html or not html.strip():
         return False
     root = _visible_root(html)
-    paras = [" ".join(p.text_content().split()) for p in root.iter("p")]
+    # Substack paid posts emailed to free subscribers: a paywall block follows the opening.
+    if root.xpath('.//*[@data-testid="paywall" or contains(concat(" ", normalize-space(@class), " "), " paywall ")]'):
+        return True
+    if PAYWALL_TEXT.search(" ".join(root.text_content().split())):
+        return True
+    # Otherwise: the post body (Substack wraps it in div.body) stops mid-thought with "...".
+    scope = root.xpath('.//div[contains(concat(" ", normalize-space(@class), " "), " body ")]') or [root]
+    paras = [" ".join(p.text_content().split()) for p in scope[0].iter("p")]
     body = [p for p in paras if len(p.split()) >= SUMMARY_MIN_WORDS]
     return bool(body) and body[-1].rstrip().endswith(("...", "…"))
 
