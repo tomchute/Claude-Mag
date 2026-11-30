@@ -119,18 +119,21 @@ def gather(cfg: Config, now: dt.datetime, sent_urls: set[str], log=print) -> tup
 
         try:
             with Gmail(user, password, cfg.gmail_label) as gm:
-                skipped = 0
+                skipped = excluded = 0
                 for msg in gm.since(since.date()):
                     item = parse_newsletter(msg)
                     if not is_post(item):
                         skipped += 1
+                        continue
+                    if cfg.email_excluded(item["sender"]):
+                        excluded += 1
                         continue
                     item["section"] = cfg.email_section(item["sender"])
                     emails.append(item)
                 total = gm.total()
             log(
                 f"  Gmail '{cfg.gmail_label}': {len(emails)} posts in the last {cfg.lookback_days} days"
-                f" ({skipped} non-post emails skipped; {total} in the label overall)"
+                f" ({skipped} non-post emails skipped; {excluded} from excluded senders; {total} in the label overall)"
             )
         except Exception as exc:  # noqa: BLE001
             errors.append(f"Gmail: {exc}")

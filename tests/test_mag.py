@@ -388,3 +388,9 @@ def test_paid_preview_with_footer_is_flagged():
     )
     assert is_preview(html)
     assert is_preview(html.replace('data-testid="paywall"', "").replace("paywall paywall-white-background", "x"))
+
+
+def test_excluded_senders_are_matched_case_insensitively():
+    cfg = config.load()
+    assert cfg.email_excluded("Sara Maria Hasbun <SaraMariaHasbun@substack.com>")
+    assert not cfg.email_excluded("Existential Reflections <danielchechick@substack.com>")

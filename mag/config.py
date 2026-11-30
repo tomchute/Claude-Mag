@@ -34,6 +34,12 @@ class Config:
     gmail_route: dict[str, str]
     classics_section: Section
     cover_subtitle: str = ""
+    gmail_exclude: tuple[str, ...] = ()
+
+    def email_excluded(self, sender: str) -> bool:
+        """True when a labelled email's sender matches a `gmail.exclude` entry."""
+        sender = sender.lower()
+        return any(key in sender for key in self.gmail_exclude)
 
     def section(self, sid: str) -> Section:
         if sid == self.classics_section.id:
@@ -74,4 +80,5 @@ def load(path: Path | None = None) -> Config:
         gmail_route={str(k).lower(): v for k, v in (gmail.get("route") or {}).items()},
         classics_section=Section(classics.get("id", "classics"), classics.get("title", "From the Shelf")),
         cover_subtitle=str(data.get("cover_subtitle") or ""),
+        gmail_exclude=tuple(str(k).lower() for k in (gmail.get("exclude") or [])),
     )

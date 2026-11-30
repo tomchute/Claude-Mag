@@ -76,7 +76,6 @@
 - Dr Julie Fratantoni, *Better Brain*: brain health from a PhD. Prefer her pieces that cite studies over the mindset ones
 - Melvin Luu, *Capital of One*: anti-hype on business models for the AI economy
 - ᴅᴏɴ, *A Collection of Ideas*: psychology, neuroscience, self-mastery. Leans motivational, so pick posts with substance
-- Sara Maria Hasbun, *Mingming* (serialised fiction): always star her posts, with a 1–2 sentence note on how the chapter relates to love and relationships (Tom's request, 2026-W46)
 - ixcarus, *The Forbidden Files*, and Gabriel's Archive: followed, but the pitch is "secret knowledge" and "life-changing" claims. Only include a post if its claims check out against the sources
 
 **News**
@@ -125,10 +124,11 @@
 ## Recent signals
 - 2026-W46: picked Mingming 13 but not 12; took both Seneca letters (grief, friendship without clinging) and all three science pieces, including envy and sleep.
 - 2026-W46: from Investing 101, took the VC and "making stuff up" pieces and skipped the starred Forgotten Industrialist and the AI-trade piece; took both Disruptive Play pieces and the hybrid-work piece, but skipped the starred "leaders hatch cultures". Skipped the AI swarms essay.
-- 2026-W46: asked to always star Sara Maria Hasbun with a love-and-relationships note, and to choose picks through multiple-choice questions rather than typed numbers.
+- 2026-W46: asked to always star Sara Maria Hasbun with a love-and-relationships note (withdrawn in 2026-W49: she is excluded for now), and to choose picks through multiple-choice questions rather than typed numbers.
 - 2026-W47: said light weeks need more relationships and psychology: dig for alternatives when the Substacks are thin.
 - 2026-W47: took Existential Reflections on old feelings but skipped Investing 101 this time; took both Seneca letters again (groundless fears, quiet), the sleep-metric piece and the Russian literature guide; took network science and prehistoric inequality, skipped origins of life; took both Britain & Europe pieces.
 - 2026-W47 (2): from the new relationships feeds, took Gottman on wanting a partner who pulls away, PsyPost on jealousy research and The Conversation on well-being; skipped the grief piece, couples' microcultures, the AI-and-love pieces and Mingming 12 again. Asked for a weekly "For Reflection" piece; the first was Psyche's Shadow-self guide.
 - 2026-W48: took both short Unfiltered Real Talk pieces (intimacy when needs go unmet, what we "deserve"), Kierkegaard on love vs obsessive passion, Seneca again (true friendship, travel and discontent) and both Psyche reflection guides (jealousy, fair comparison). Skipped the starred "time to stop trying" piece, Mingming 15, the starred software and METR AI pieces, and all Quanta.
 - 2026-W48: took Investing 101's China piece and a motivational habits post from A Collection of Ideas; skipped Disruptive Play for the first time.
 - 2026-W49: took Existential Reflections on choice paralysis, Seneca again (Letters 1 and 2: time and focus), The Write Path, Investing 101 on America, all three science pieces, propaganda archaeology, psychopathy in Britain and both Psyche reflection guides (regret, overthinking). Skipped Mingming 16, both Unfiltered Real Talk paid previews, the Gottman repair piece, and most AI and Byline pieces.
+- 2026-W49: asked to remove Sara Maria Hasbun (*Mingming*) from the mag for now; her emails are excluded in sources.yaml.
