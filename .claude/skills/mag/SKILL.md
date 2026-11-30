@@ -114,7 +114,7 @@ so it reaches his phone, and post the full shortlist as text.
 picks with AskUserQuestion, `multiSelect: true`, instead of asking him to type numbers:
 - One question per section chunk, up to 4 options each (the tool's limit); split a long
   section into "(1 of 3)" etc. and fill a chunk with a small neighbouring section when that
-  reads naturally (e.g. Mingming + From the Shelf, AI + Europe).
+  reads naturally (e.g. the last Substacks + From the Shelf, AI + Europe).
 - Up to 4 questions per call, so a typical week is two calls.
 - Option `label`: short title, prefixed with ★ when starred (≤ ~30 chars).
   `description`: source, rough length, and the one-line why.
