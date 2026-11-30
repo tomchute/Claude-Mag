@@ -1,0 +1,43 @@
+note: |
+  This week is about choosing and letting go. Existential Reflections on knowing everything and still being unable to choose, and Seneca, two thousand years earlier, telling Lucilius to stop sampling everything and to hold every hour in his grasp. Around that: what heat does to the body, how cells repair their own DNA, what the deep past says about rising seas, and how the past gets rewritten for politics. It ends with two Psyche guides to sit with, on regret and on overthinking.
+picks:
+  - id: c60
+    note: Endless information and the paralysis of choosing.
+  - title: "Letter 2: On Discursiveness in Reading"
+    author: Seneca
+    source: Moral Letters to Lucilius, tr. Richard M. Gummere
+    year: "c. 65"
+    url: https://en.wikisource.org/wiki/Moral_letters_to_Lucilius/Letter_2
+    note: Stay with a few things instead of sampling everything.
+  - title: "Letter 1: On Saving Time"
+    author: Seneca
+    source: Moral Letters to Lucilius, tr. Richard M. Gummere
+    year: "c. 65"
+    url: https://en.wikisource.org/wiki/Moral_letters_to_Lucilius/Letter_1
+    note: Hold every hour in your grasp.
+  - id: c49
+    note: The quiet question behind many decisions.
+  - id: c22
+    note: From saunas to hospital hyperthermia, heat as a healing tool.
+  - id: c32
+    note: The cell's repair system that makes gene editing work.
+  - id: c28
+    note: What the deep past says about future sea-level rise.
+  - id: c15
+    note: How propagandists use archaeology to rewrite the past.
+  - id: c44
+    note: How common psychopathic traits really are, and what that means.
+  - id: c51
+    note: A Thanksgiving case for and against America.
+  - id: c33
+    note: Simon Willison on what comes after AI writes the code.
+  - title: How to stop overthinking with help from metacognitive strategies
+    source: Psyche
+    section: reflection
+    url: https://psyche.co/guides/how-to-stop-overthinking-with-help-from-metacognitive-strategies
+    note: Is your overthinking really outside your control? Try the half-hour of worry time.
+  - title: How to deal with regret to make it bearable, even inspiring
+    source: Psyche
+    section: reflection
+    url: https://psyche.co/guides/how-to-deal-with-regret-to-make-it-bearable-even-inspiring
+    note: Read slowly. What do you regret, and what is it trying to teach you?
