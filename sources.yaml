@@ -72,6 +72,10 @@ sections:
       - name: The New World
         url: https://www.thenewworld.co.uk/feed/
 
+  - id: bookclub
+    title: Book Club
+    feeds: []   # written by Claude each week from reading.md (see the mag skill)
+
   - id: reflection
     title: For Reflection
     feeds: []   # one piece a week, found by Claude (see the mag skill)

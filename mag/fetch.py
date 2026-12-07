@@ -193,6 +193,26 @@ class Fetcher:
             blurb=blurb,
         )
 
+    def written(self, pick: dict) -> Article:
+        """A piece Claude wrote for this issue (e.g. the Book Club), stored in the repo as an
+        HTML fragment. Our own words, so nothing is fetched."""
+        from .config import ROOT
+
+        path = (ROOT / pick["file"]).resolve()
+        if ROOT.resolve() not in path.parents:
+            raise RuntimeError(f"written piece must live inside the repository: {pick['file']}")
+        body = strip_duplicate_title(clean_html(path.read_text(encoding="utf-8")), pick["title"])
+        return Article(
+            section=pick.get("section", "bookclub"),
+            title=pick["title"],
+            author=pick.get("author", "Claude"),
+            source=pick.get("source"),
+            url=pick.get("url"),
+            published=pick.get("year"),
+            body=body,
+            blurb=pick.get("note"),
+        )
+
     def classic(self, pick: dict) -> Article:
         raw, ctype = http_get(pick["url"])
         if "text/plain" in ctype or pick["url"].endswith(".txt"):
