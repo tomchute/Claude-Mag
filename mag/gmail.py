@@ -44,7 +44,9 @@ def _html_part(msg: EmailMessage) -> str:
 INVISIBLE = re.compile("[\u034f\u00ad\u200b-\u200d\u2060\ufeff]")
 # Inline styles that hide an element: the preheader block, tracking stubs.
 HIDDEN = re.compile(r"display\s*:\s*none|max-height\s*:\s*0|mso-hide\s*:\s*all|visibility\s*:\s*hidden", re.I)
-PAYWALL_TEXT = re.compile(r"continue reading this post for free|claim my free post|upgrade to paid|this post is for paid subscribers", re.I)
+# Only phrases that appear when the post itself is cut off. "Upgrade to paid" is NOT one of
+# them: Substack puts it in the footer of free posts too.
+PAYWALL_TEXT = re.compile(r"continue reading this post for free|claim my free post|this post is for paid subscribers", re.I)
 SUMMARY_MIN_WORDS = 8  # paragraphs shorter than this are bylines, dates, buttons
 
 
