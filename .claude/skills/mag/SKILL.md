@@ -21,10 +21,14 @@ This runs from the Monday scheduled task, or on demand when Tom types `/mag` (or
      ask Tom whether to start over (then re-gather with `force: true`).
    - **Otherwise:** use this week's id.
 3. Make sure the candidates are fresh. If `issues/<id>/candidates.json` is missing, or its
-   `gathered` time is more than ~12 hours old, start the `gather.yml` workflow with the
-   GitHub MCP tools (`actions_run_trigger`, ref `main`, inputs `issue: <id>`). Wait for
-   the run to finish (`actions_list` / `actions_get`), then pull. If the run failed, read the
-   job log and tell Tom what broke rather than shortlisting stale candidates. Mention any
+   `gathered` time is more than ~12 hours old, start the `gather.yml` workflow with `gh api`
+   (REST only; the GitHub MCP tools and `gh` porcelain aren't available):
+   `gh api -X POST repos/tomchute/claude-mag/actions/workflows/gather.yml/dispatches -f ref=main -f 'inputs[issue]=<id>'`.
+   Wait until `issues/<id>/candidates.json` lands on `origin/main` (poll `git fetch` in a
+   background loop), then pull. Run status:
+   `gh api repos/tomchute/claude-mag/actions/workflows/gather.yml/runs -X GET -f per_page=3`.
+   If the run failed, read the job log (`gh api repos/tomchute/claude-mag/actions/jobs/<job_id>/logs`)
+   and tell Tom what broke rather than shortlisting stale candidates. Mention any
    `errors` in the file briefly at the end; a dead feed is worth fixing in `sources.yaml`.
 4. Read `interests.md` (what Tom cares about, ongoing threads, dislikes) and
    `history.json` + the last 2–3 `issues/*/picks.yaml` (what he actually chose).
@@ -146,10 +150,14 @@ picks with AskUserQuestion, `multiSelect: true`, instead of asking him to type n
    Order picks as you'd want them read; the build groups them by section.
 2. Commit straight to `main`: `issue: <id> picks (<n> pieces)`, push. That push starts
    the `build-send` workflow.
-3. Watch it with the GitHub MCP actions tools until it finishes. Report back in one or two
+3. Watch it until it finishes: `issues/<id>/sent.json` appears on `origin/main` when it has
+   been emailed (poll `git fetch` in a background loop); check
+   `gh api repos/tomchute/claude-mag/actions/workflows/build-send.yml/runs -X GET -f per_page=3`
+   if it doesn't arrive within ~15 minutes. Report back in one or two
    lines: sent (with piece count), or which pieces were skipped and why (the run summary and
    `build-report.json` artifact list them). If a classic failed on a bad URL or marker, fix
-   `picks.yaml` and re-dispatch `build-send.yml` with `issue=<id>` and `dry_run=false`.
+   `picks.yaml` and re-dispatch `build-send.yml`:
+   `gh api -X POST repos/tomchute/claude-mag/actions/workflows/build-send.yml/dispatches -f ref=main -f 'inputs[issue]=<id>' -f 'inputs[dry_run]=false'`.
 4. Append 1–3 bullets to "Recent signals" in `interests.md` (what he picked or pointedly
    skipped, any comment he made), keep that list to the last ~20 bullets, commit
    `interests: signals from <id>`.
