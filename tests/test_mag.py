@@ -402,3 +402,27 @@ def test_free_post_with_upgrade_footer_is_not_a_preview():
     paras = "".join(f"<p>Paragraph {i} of a whole free post that ends where the writer meant it to end.</p>" for i in range(30))
     html = f'<div class="body markup">{paras}</div><p>You are a free subscriber. <a href="#">Upgrade to paid</a> to support this newsletter.</p>'
     assert not is_preview(html)
+
+
+def test_written_piece_is_built_from_a_repo_file(tmp_path, monkeypatch):
+    from mag import config as cfgmod
+
+    cfg = config.load()
+    (tmp_path / "issues" / "X").mkdir(parents=True)
+    (tmp_path / "issues" / "X" / "bookclub.html").write_text(
+        "<h2>Commentary</h2><p>Kundera returns to weight and lightness in the second part.</p><script>bad()</script>"
+    )
+    monkeypatch.setattr(cfgmod, "ROOT", tmp_path)
+    jobs = cli.resolve_picks({"picks": [{"title": "Book Club", "file": "issues/X/bookclub.html", "section": "bookclub"}]}, [])
+    assert jobs[0]["kind"] == "written"
+    art = fetch.Fetcher(cfg, log=lambda *a: None).written(jobs[0]["pick"])
+    assert art.section == "bookclub" and "weight and lightness" in art.body and "bad()" not in art.body
+
+
+def test_written_piece_must_stay_inside_the_repo(tmp_path, monkeypatch):
+    from mag import config as cfgmod
+
+    cfg = config.load()
+    monkeypatch.setattr(cfgmod, "ROOT", tmp_path)
+    with pytest.raises(RuntimeError):
+        fetch.Fetcher(cfg, log=lambda *a: None).written({"title": "x", "file": "../../etc/passwd"})

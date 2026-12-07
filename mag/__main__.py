@@ -53,10 +53,12 @@ def resolve_picks(doc: dict, candidates: list[dict]) -> list[dict]:
             if pick["id"] not in by_id:
                 raise SystemExit(f"picks.yaml: unknown candidate id {pick['id']!r}")
             jobs.append({"kind": "candidate", "cand": by_id[pick["id"]], "note": pick.get("note")})
+        elif "file" in pick and "title" in pick:
+            jobs.append({"kind": "written", "pick": pick})
         elif "url" in pick and "title" in pick:
             jobs.append({"kind": "classic", "pick": pick})
         else:
-            raise SystemExit(f"picks.yaml: entry needs an `id`, or a `url` + `title`: {pick}")
+            raise SystemExit(f"picks.yaml: entry needs an `id`, a `url` + `title`, or a `file` + `title`: {pick}")
     return jobs
 
 
@@ -131,7 +133,12 @@ def cmd_build(args) -> None:
         for job in jobs:
             label = job["cand"]["title"] if job["kind"] == "candidate" else job["pick"]["title"]
             try:
-                art = fetcher.candidate(job["cand"], job.get("note")) if job["kind"] == "candidate" else fetcher.classic(job["pick"])
+                if job["kind"] == "candidate":
+                    art = fetcher.candidate(job["cand"], job.get("note"))
+                elif job["kind"] == "written":
+                    art = fetcher.written(job["pick"])
+                else:
+                    art = fetcher.classic(job["pick"])
                 articles.append(art)
                 log(f"  ok   {art.words:>6} words  {label}")
             except Exception as exc:  # noqa: BLE001
