@@ -394,3 +394,11 @@ def test_excluded_senders_are_matched_case_insensitively():
     cfg = config.load()
     assert cfg.email_excluded("Sara Maria Hasbun <SaraMariaHasbun@substack.com>")
     assert not cfg.email_excluded("Existential Reflections <danielchechick@substack.com>")
+
+
+def test_free_post_with_upgrade_footer_is_not_a_preview():
+    from mag.gmail import is_preview
+
+    paras = "".join(f"<p>Paragraph {i} of a whole free post that ends where the writer meant it to end.</p>" for i in range(30))
+    html = f'<div class="body markup">{paras}</div><p>You are a free subscriber. <a href="#">Upgrade to paid</a> to support this newsletter.</p>'
+    assert not is_preview(html)
