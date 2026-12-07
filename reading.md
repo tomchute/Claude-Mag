@@ -5,8 +5,14 @@ and the Book Club article never goes past these places (no spoilers).
 
 ## Current
 
-(none yet)
+- *Anna Karenina*, Leo Tolstoy: up to Part 2, chapter 13 (2026-W50)
+- *Awareness*, Anthony de Mello: about halfway, and finding it a struggle (2026-W50)
 
 ## Finished
+
+- *The Dark Forest*, Liu Cixin (Remembrance of Earth's Past, book 2): finished by 2026-W50
+- *The Strength of the Few*, James Islington: finished by 2026-W50
+- *The Sun Also Rises*, Ernest Hemingway: finished by 2026-W50
+- *Get Rich or Get Lucky*: finished by 2026-W50
 
 ## History
