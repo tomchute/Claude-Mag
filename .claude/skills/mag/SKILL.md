@@ -163,6 +163,11 @@ It is not a shortlist option: it's always in, unless Tom says to skip it.
      note: One line on this week's angle.
    ```
 
+**Book Club editions.** When Tom asks for Book Club pieces as a separate bonus, make
+them their own issue (next free `-N` suffix) with `edition: bookclub` at the top of its
+`picks.yaml`. It gets its own Kindle title (*Claude Mag Book Club · 2026 · Wk NN*) and a
+green-and-gold cover, so it sits apart from the weekly issues in his library.
+
 ## 3. When Tom replies
 1. Write `issues/<id>/picks.yaml`:
    ```yaml

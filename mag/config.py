@@ -7,6 +7,8 @@ from pathlib import Path
 
 import yaml
 
+from .util import issue_title
+
 ROOT = Path(__file__).resolve().parent.parent
 
 
@@ -35,6 +37,14 @@ class Config:
     classics_section: Section
     cover_subtitle: str = ""
     gmail_exclude: tuple[str, ...] = ()
+    bookclub_title_format: str = "Claude Mag Book Club · {year} · Wk {week:02d}"
+    bookclub_cover_subtitle: str = "Reading companions"
+
+    def edition_title(self, issue: str, edition: str = "magazine") -> str:
+        """Kindle title: weekly issues and Book Club editions sort as separate runs."""
+        if edition == "bookclub":
+            return issue_title(self.bookclub_title_format, issue, suffix=False)
+        return issue_title(self.title_format, issue)
 
     def email_excluded(self, sender: str) -> bool:
         """True when a labelled email's sender matches a `gmail.exclude` entry."""
@@ -81,4 +91,6 @@ def load(path: Path | None = None) -> Config:
         classics_section=Section(classics.get("id", "classics"), classics.get("title", "From the Shelf")),
         cover_subtitle=str(data.get("cover_subtitle") or ""),
         gmail_exclude=tuple(str(k).lower() for k in (gmail.get("exclude") or [])),
+        bookclub_title_format=(data.get("bookclub") or {}).get("title_format", "Claude Mag Book Club · {year} · Wk {week:02d}"),
+        bookclub_cover_subtitle=(data.get("bookclub") or {}).get("cover_subtitle", "Reading companions"),
     )
