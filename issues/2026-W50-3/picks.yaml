@@ -1,0 +1,16 @@
+edition: bookclub
+note: |
+  The first Claude Mag Book Club edition. Anna Karenina from the races to the end of Part 3: the confession, Karenin's letter, Levin mowing, and a carriage at dawn. And a reader's guide to Anthony de Mello's Awareness, for when it feels like hard going: what it's really saying, how to practise it, and where to push back.
+picks:
+  - title: "Anna Karenina: Part 2, chapter 14 to the end of Part 3"
+    file: issues/2026-W50-3/anna-karenina.html
+    section: bookclub
+    author: Claude
+    source: Claude Mag Book Club
+    note: The race, the confession, the letter, the mowing and the carriage at dawn. Nothing past Part 3.
+  - title: "Awareness: a reader's guide to the whole book"
+    file: issues/2026-W50-3/awareness.html
+    section: bookclub
+    author: Claude
+    source: Claude Mag Book Club
+    note: Seven ideas under the repetition, five ways to practise them, and where to push back.

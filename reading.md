@@ -5,7 +5,7 @@ and the Book Club article never goes past these places (no spoilers).
 
 ## Current
 
-- *Anna Karenina*, Leo Tolstoy: up to Part 2, chapter 13 (2026-W50)
+- *Anna Karenina*, Leo Tolstoy: read to the end of Part 3 (2026-W50)
 - *Awareness*, Anthony de Mello: about halfway, and finding it a struggle (2026-W50)
 
 ## Finished
