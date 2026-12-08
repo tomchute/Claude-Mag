@@ -151,10 +151,14 @@ def cmd_build(args) -> None:
         raise SystemExit("no articles could be fetched — nothing to build")
     out_dir = Path(args.out)
     epub_path = out_dir / f"Claude-Mag-{issue}.epub"
-    build(cfg, issue, articles, epub_path, note=doc.get("note"))
+    edition = doc.get("edition", "magazine")
+    if edition not in ("magazine", "bookclub"):
+        raise SystemExit(f"picks.yaml: unknown edition {edition!r} (magazine or bookclub)")
+    build(cfg, issue, articles, epub_path, note=doc.get("note"), edition=edition)
     report = {
         "issue": issue,
-        "title": issue_title(cfg.title_format, issue),
+        "edition": edition,
+        "title": cfg.edition_title(issue, edition),
         "epub": str(epub_path),
         "articles": [{"title": a.title, "section": a.section, "url": a.url, "words": a.words} for a in articles],
         "failures": failures,
@@ -176,7 +180,7 @@ def cmd_send(args) -> None:
     epub_path = Path(args.epub)
     report_path = epub_path.parent / "build-report.json"
     report = json.loads(report_path.read_text()) if report_path.exists() else {"articles": []}
-    title = issue_title(cfg.title_format, issue)
+    title = report.get("title") or issue_title(cfg.title_format, issue)
     if args.dry_run:
         log(f"dry run: would send {epub_path} as {title!r}")
         summary("Dry run — not sent. EPUB is in the workflow artifacts.")

@@ -36,9 +36,9 @@ def issue_monday(issue: str) -> dt.date:
     return dt.date.fromisocalendar(year, week, 1)
 
 
-def issue_title(fmt: str, issue: str) -> str:
+def issue_title(fmt: str, issue: str, suffix: bool = True) -> str:
     year, week, extra = parse_issue(issue)
-    return fmt.format(year=year, week=week) + (f" ({extra})" if extra > 1 else "")
+    return fmt.format(year=year, week=week) + (f" ({extra})" if suffix and extra > 1 else "")
 
 
 def clean_url(url: str | None) -> str | None:

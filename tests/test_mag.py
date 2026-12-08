@@ -426,3 +426,35 @@ def test_written_piece_must_stay_inside_the_repo(tmp_path, monkeypatch):
     monkeypatch.setattr(cfgmod, "ROOT", tmp_path)
     with pytest.raises(RuntimeError):
         fetch.Fetcher(cfg, log=lambda *a: None).written({"title": "x", "file": "../../etc/passwd"})
+
+
+def test_bookclub_edition_has_its_own_title_and_cover():
+    import io
+
+    from PIL import Image
+
+    from mag.epub import make_cover
+
+    cfg = config.load()
+    assert cfg.edition_title("2026-W50-3", "bookclub") == "Claude Mag Book Club · 2026 · Wk 50"
+    assert cfg.edition_title("2026-W50-3") == "Claude Mag · 2026 · Wk 50 (3)"
+    weekly = Image.open(io.BytesIO(make_cover("t", "d", ["A"], "s")))
+    club = Image.open(io.BytesIO(make_cover("t", "d", ["A"], "s", style="bookclub")))
+    assert weekly.getpixel((800, 1300)) != club.getpixel((800, 1300))  # different paper colour
+
+
+def test_build_report_carries_the_bookclub_title(tmp_path, monkeypatch):
+    from mag import config as cfgmod
+
+    cfg = config.load()
+    (tmp_path / "issues" / "2026-W50-3").mkdir(parents=True)
+    (tmp_path / "issues" / "2026-W50-3" / "club.html").write_text("<p>" + "Levin mows with the peasants and forgets himself. " * 30 + "</p>")
+    (tmp_path / "issues" / "2026-W50-3" / "picks.yaml").write_text(
+        "edition: bookclub\npicks:\n  - title: Book Club\n    file: issues/2026-W50-3/club.html\n    section: bookclub\n"
+    )
+    monkeypatch.setattr(cfgmod, "ROOT", tmp_path)
+    monkeypatch.setattr(cli, "ISSUES", tmp_path / "issues")
+    monkeypatch.setattr(config, "load", lambda *a, **k: cfg)
+    cli.main(["build", "--issue", "2026-W50-3", "--out", str(tmp_path / "out")])
+    report = json.loads((tmp_path / "out" / "build-report.json").read_text())
+    assert report["title"] == "Claude Mag Book Club · 2026 · Wk 50" and report["edition"] == "bookclub"

@@ -13,7 +13,7 @@ from PIL import Image, ImageDraw, ImageFont
 
 from .config import Config
 from .fetch import Article
-from .util import issue_monday, issue_title, reading_minutes
+from .util import issue_monday, reading_minutes
 
 CSS = """
 body { font-family: serif; line-height: 1.45; margin: 0 4%; }
@@ -76,17 +76,31 @@ def _clamp(draw: ImageDraw.ImageDraw, text: str, font, width: int, max_lines: in
     return kept
 
 
-def make_cover(title: str, date_line: str, headlines: list[str], subtitle: str = "") -> bytes:
+# Weekly issues: cream paper, ink and brick red. Book Club editions invert it (deep green,
+# cream and gold) so they stand apart in the Kindle library.
+COVER_STYLES = {
+    "magazine": {"paper": (246, 241, 231), "ink": (28, 26, 23), "accent": (178, 74, 46), "grey": (90, 86, 80),
+                 "kicker": "", "mast": ("CLAUDE", "MAG")},
+    "bookclub": {"paper": (31, 58, 49), "ink": (246, 241, 231), "accent": (214, 172, 80), "grey": (196, 190, 176),
+                 "kicker": "CLAUDE MAG", "mast": ("BOOK", "CLUB")},
+}
+
+
+def make_cover(title: str, date_line: str, headlines: list[str], subtitle: str = "", style: str = "magazine") -> bytes:
     W, H, M = 1600, 2560, 130
-    paper, ink, accent, grey = (246, 241, 231), (28, 26, 23), (178, 74, 46), (90, 86, 80)
+    st = COVER_STYLES[style]
+    paper, ink, accent, grey = st["paper"], st["ink"], st["accent"], st["grey"]
     img = Image.new("RGB", (W, H), paper)
     d = ImageDraw.Draw(img)
     d.rectangle([0, 0, W, 34], fill=accent)
     y = 230
+    if st["kicker"]:
+        d.text((W // 2, 150), "  ".join(st["kicker"]), font=_font(54, bold=True), fill=accent, anchor="mt")
+        y = 250
     mast = _font(230, bold=True)
-    d.text((W // 2, y), "CLAUDE", font=mast, fill=ink, anchor="mt")
+    d.text((W // 2, y), st["mast"][0], font=mast, fill=ink, anchor="mt")
     y += 250
-    d.text((W // 2, y), "MAG", font=mast, fill=accent, anchor="mt")
+    d.text((W // 2, y), st["mast"][1], font=mast, fill=accent, anchor="mt")
     y += 280
     if subtitle:
         d.text((W // 2, y), subtitle, font=_font(70), fill=ink, anchor="mt")
@@ -152,10 +166,10 @@ def _note_html(note: str) -> str:
     return "".join(f"<p>{escape(' '.join(p.split()))}</p>" for p in paras)
 
 
-def build(cfg: Config, issue: str, articles: list[Article], out: Path, note: str | None = None) -> Path:
+def build(cfg: Config, issue: str, articles: list[Article], out: Path, note: str | None = None, edition: str = "magazine") -> Path:
     if not articles:
         raise ValueError("no articles to build")
-    title = issue_title(cfg.title_format, issue)
+    title = cfg.edition_title(issue, edition)
     monday = issue_monday(issue)
     date_line = f"Week of {monday.strftime('%-d %B %Y')}"
 
@@ -171,7 +185,8 @@ def build(cfg: Config, issue: str, articles: list[Article], out: Path, note: str
     book.add_metadata("DC", "publisher", "Claude Mag")
     book.add_metadata("DC", "date", monday.isoformat())
     book.add_metadata("DC", "description", "; ".join(a.title for a in articles))
-    book.set_cover("cover.png", make_cover(title, date_line, [a.title for a in articles], cfg.cover_subtitle), create_page=True)
+    subtitle = cfg.bookclub_cover_subtitle if edition == "bookclub" else cfg.cover_subtitle
+    book.set_cover("cover.png", make_cover(title, date_line, [a.title for a in articles], subtitle, style=edition), create_page=True)
     book.get_item_with_id("cover").is_linear = True  # epubcheck: a non-linear cover must be linked from somewhere
 
     css = epub.EpubItem(uid="style", file_name="style.css", media_type="text/css", content=CSS)
