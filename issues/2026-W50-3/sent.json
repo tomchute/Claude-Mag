@@ -1,0 +1,22 @@
+{
+  "sent": "2026-12-08T08:15:31+00:00",
+  "issue": "2026-W50-3",
+  "edition": "bookclub",
+  "title": "Claude Mag Book Club · 2026 · Wk 50",
+  "epub": "out/Claude-Mag-2026-W50-3.epub",
+  "articles": [
+    {
+      "title": "Anna Karenina: Part 2, chapter 14 to the end of Part 3",
+      "section": "bookclub",
+      "url": null,
+      "words": 1920
+    },
+    {
+      "title": "Awareness: a reader's guide to the whole book",
+      "section": "bookclub",
+      "url": null,
+      "words": 1581
+    }
+  ],
+  "failures": []
+}
