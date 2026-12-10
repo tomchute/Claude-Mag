@@ -1,0 +1,22 @@
+{
+  "sent": "2026-12-10T07:12:51+00:00",
+  "issue": "2026-W50-4",
+  "edition": "bookclub",
+  "title": "50.3 · Claude Mag Book Club · 2026",
+  "epub": "out/Claude-Mag-2026-W50-4.epub",
+  "articles": [
+    {
+      "title": "The Agony of Eros: love, the Other and the achievement society",
+      "section": "bookclub",
+      "url": null,
+      "words": 1227
+    },
+    {
+      "title": "The Dark Forest: trust, fear and the walls we build",
+      "section": "bookclub",
+      "url": null,
+      "words": 1451
+    }
+  ],
+  "failures": []
+}
