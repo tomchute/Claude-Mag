@@ -250,7 +250,24 @@ Pushing that file to `main` starts the build and sends the issue.
   issue id (e.g. `2026-W46`). *dry_run* is on by default, which builds the EPUB as
   a downloadable artifact without emailing it.
 
-## Kindle notes
+## Editions and where their instructions live
+
+| Edition | When | Kindle title | Cover | Instructions |
+|---|---|---|---|---|
+| Weekly issue | Every Monday | `50 · Claude Mag · 2026` | cream, ink and brick red | `.claude/skills/mag/SKILL.md` |
+| Book Club | One piece in each weekly issue, or ad hoc as its own edition | `50.3 · Claude Mag Book Club · 2026` | green, cream and gold | `.claude/skills/bookclub/SKILL.md` |
+| Monthly journal | Last weekly run of each month | `CM Monthly Journal - DEC 2026` | parchment, navy and plum | `.claude/skills/journal/SKILL.md` |
+
+The number at the front of each title, also printed large on the cover, is the ISO week.
+Ad-hoc extras that week are decimals: `50.1`, `50.2` and so on. Journals use their own
+issue id (`2026-M12`), so they don't use up a decimal.
+
+In a Claude Code session on this repository, run each one with `/mag`, `/bookclub` or
+`/journal`, or just ask ("run a Book Club on *Middlemarch*"). Titles, cover subtitles and
+the sections are set in `sources.yaml`. What Claude knows about your tastes is in
+`interests.md`, and your current books and progress are in `reading.md`.
+
+
 
 - Issues appear as `Claude Mag · 2026 · Wk 46` in your library, so they sort
   together. Emailed documents can't be put into a Collection automatically, so add
