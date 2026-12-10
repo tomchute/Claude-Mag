@@ -37,14 +37,18 @@ class Config:
     classics_section: Section
     cover_subtitle: str = ""
     gmail_exclude: tuple[str, ...] = ()
-    bookclub_title_format: str = "Claude Mag Book Club · {year} · Wk {week:02d}"
+    bookclub_title_format: str = "{num} · Claude Mag Book Club · {year}"
     bookclub_cover_subtitle: str = "Reading companions"
+    journal_title_format: str = "CM Monthly Journal - {MON} {year}"
+    journal_cover_subtitle: str = "Questions to sit with"
 
     def edition_title(self, issue: str, edition: str = "magazine") -> str:
-        """Kindle title: weekly issues and Book Club editions sort as separate runs."""
-        if edition == "bookclub":
-            return issue_title(self.bookclub_title_format, issue, suffix=False)
-        return issue_title(self.title_format, issue)
+        """Kindle title for an issue of the given edition (magazine, bookclub or journal)."""
+        fmt = {"bookclub": self.bookclub_title_format, "journal": self.journal_title_format}.get(edition, self.title_format)
+        return issue_title(fmt, issue)
+
+    def edition_subtitle(self, edition: str = "magazine") -> str:
+        return {"bookclub": self.bookclub_cover_subtitle, "journal": self.journal_cover_subtitle}.get(edition, self.cover_subtitle)
 
     def email_excluded(self, sender: str) -> bool:
         """True when a labelled email's sender matches a `gmail.exclude` entry."""
@@ -81,7 +85,7 @@ def load(path: Path | None = None) -> Config:
     gmail = data.get("gmail") or {}
     classics = data.get("classics") or {}
     return Config(
-        title_format=data.get("title_format", "Claude Mag · {year} · Wk {week:02d}"),
+        title_format=data.get("title_format", "{num} · Claude Mag · {year}"),
         lookback_days=int(data.get("lookback_days", 8)),
         max_per_feed=int(data.get("max_per_feed", 6)),
         sections=sections,
@@ -91,6 +95,8 @@ def load(path: Path | None = None) -> Config:
         classics_section=Section(classics.get("id", "classics"), classics.get("title", "From the Shelf")),
         cover_subtitle=str(data.get("cover_subtitle") or ""),
         gmail_exclude=tuple(str(k).lower() for k in (gmail.get("exclude") or [])),
-        bookclub_title_format=(data.get("bookclub") or {}).get("title_format", "Claude Mag Book Club · {year} · Wk {week:02d}"),
+        bookclub_title_format=(data.get("bookclub") or {}).get("title_format", "{num} · Claude Mag Book Club · {year}"),
         bookclub_cover_subtitle=(data.get("bookclub") or {}).get("cover_subtitle", "Reading companions"),
+        journal_title_format=(data.get("journal") or {}).get("title_format", "CM Monthly Journal - {MON} {year}"),
+        journal_cover_subtitle=(data.get("journal") or {}).get("cover_subtitle", "Questions to sit with"),
     )

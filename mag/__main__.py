@@ -152,8 +152,8 @@ def cmd_build(args) -> None:
     out_dir = Path(args.out)
     epub_path = out_dir / f"Claude-Mag-{issue}.epub"
     edition = doc.get("edition", "magazine")
-    if edition not in ("magazine", "bookclub"):
-        raise SystemExit(f"picks.yaml: unknown edition {edition!r} (magazine or bookclub)")
+    if edition not in ("magazine", "bookclub", "journal"):
+        raise SystemExit(f"picks.yaml: unknown edition {edition!r} (magazine, bookclub or journal)")
     build(cfg, issue, articles, epub_path, note=doc.get("note"), edition=edition)
     report = {
         "issue": issue,

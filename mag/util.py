@@ -16,6 +16,8 @@ TRACKING = re.compile(r"^(utm_|r$|ref$|ref_src$|source$|publication_id$|post_id$
 
 
 ISSUE_RE = re.compile(r"^(\d{4})-W(\d{2})(?:-(\d+))?$")
+MONTH_RE = re.compile(r"^(\d{4})-M(\d{2})$")  # monthly journal, e.g. 2026-M12
+MONTHS = ("JAN", "FEB", "MAR", "APR", "MAY", "JUN", "JUL", "AUG", "SEP", "OCT", "NOV", "DEC")
 
 
 def issue_id(day: dt.date, extra: int = 1) -> str:
@@ -31,14 +33,46 @@ def parse_issue(issue: str) -> tuple[int, int, int]:
     return int(m[1]), int(m[2]), int(m[3] or 1)
 
 
+def is_monthly(issue: str) -> bool:
+    return bool(MONTH_RE.match(issue))
+
+
 def issue_monday(issue: str) -> dt.date:
+    """The Monday of a weekly issue's week; for a monthly journal, the 1st of the month."""
+    m = MONTH_RE.match(issue)
+    if m:
+        return dt.date(int(m[1]), int(m[2]), 1)
     year, week, _ = parse_issue(issue)
     return dt.date.fromisocalendar(year, week, 1)
 
 
+def issue_number(issue: str) -> str:
+    """The number on the cover and at the front of the title: the ISO week ('50'), with
+    ad-hoc extras that week as decimals ('50.1', '50.2'); a monthly journal is 'DEC 2026'."""
+    m = MONTH_RE.match(issue)
+    if m:
+        return f"{MONTHS[int(m[2]) - 1]} {m[1]}"
+    _, week, extra = parse_issue(issue)
+    return f"{week:02d}" + (f".{extra - 1}" if extra > 1 else "")
+
+
+def issue_date_line(issue: str) -> str:
+    if is_monthly(issue):
+        return issue_monday(issue).strftime("%B %Y")
+    return f"Week of {issue_monday(issue).strftime('%-d %B %Y')}"
+
+
 def issue_title(fmt: str, issue: str, suffix: bool = True) -> str:
+    """Fill a title format. Fields: {num} (issue_number), {year}, {week}, {MON} (e.g. DEC)."""
+    num = issue_number(issue)
+    if is_monthly(issue):
+        year, month = int(issue[:4]), int(issue[-2:])
+        return fmt.format(num=num, year=year, week=0, MON=MONTHS[month - 1])
     year, week, extra = parse_issue(issue)
-    return fmt.format(year=year, week=week) + (f" ({extra})" if suffix and extra > 1 else "")
+    text = fmt.format(num=num, year=year, week=week, MON=MONTHS[issue_monday(issue).month - 1])
+    if suffix and extra > 1 and "{num}" not in fmt:  # old-style formats without a number
+        text += f" ({extra})"
+    return text
 
 
 def clean_url(url: str | None) -> str | None:
