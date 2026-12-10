@@ -1,0 +1,9 @@
+edition: journal
+note: |
+  The first CM Monthly Journal. December's reading, from Anna Karenina, Awareness, The Agony of Eros and The Dark Forest to the Claude Mag pieces on choosing, regret, shame and the parts of the self, gathered into ten questions to sit with, and one to carry into January.
+picks:
+  - title: "December: ten questions to sit with"
+    file: issues/2026-M12/journal.html
+    section: reflection
+    author: Claude
+    source: CM Monthly Journal
