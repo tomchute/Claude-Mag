@@ -126,47 +126,15 @@ picks with AskUserQuestion, `multiSelect: true`, instead of asking him to type n
 - Combine every answer into the picks list; anything not selected is skipped.
 
 ## Book Club (every week, Tom's request)
-Every issue carries one Book Club article that Claude writes about what Tom is reading.
-It is not a shortlist option: it's always in, unless Tom says to skip it.
+Every weekly issue carries one Book Club article that Claude writes about what Tom is
+reading. It is not a shortlist option: it's always in, unless Tom says to skip it. Follow
+the `bookclub` skill (`.claude/skills/bookclub/SKILL.md`) for asking, research, spoilers,
+writing and the `picks.yaml` entry; in the weekly issue it goes in as one more pick.
 
-1. **Ask.** `reading.md` lists his current books and where he's up to. With the picks
-   questions, ask one AskUserQuestion per current book: "Same place", "Further on" (he types
-   where in Other), "Finished", "Stopped". Offer "Other" to add a new book. Update
-   `reading.md`. If he's between books, ask what's next or suggest three that fit
-   `interests.md`.
-2. **Research** (WebSearch; don't open pages yourself): Goodreads reviews and discussion
-   threads, book-club guides, critics' reviews, interviews, YouTube discussions (use titles,
-   descriptions and any transcript excerpts that appear in results). Prefer readers and
-   critics who say something specific. Note each source's URL.
-3. **No spoilers.** Everything up to where he is, and nothing past it. Leave out themes,
-   twists or endings beyond his place, even when the sources lead with them. If he has
-   finished, the whole book is open.
-4. **Write** `issues/<id>/bookclub.html`, an HTML fragment (h2/h3/p/ul/blockquote only;
-   no html/body tags), ~1,200–2,000 words, in plain British English:
-   - **Commentary and summary**, up to his place: what's happening, how it's built, and
-     what's worth noticing.
-   - **Ideas to think about**: 5–8 questions and observations to reflect on, tied where
-     honest to his ongoing threads in `interests.md`.
-   - **What readers are saying**: the main currents in reviews and discussions,
-     paraphrased. Quotes must be short (25 words at most), attributed, and few.
-   - **Related reading**: 2–3 similar books, each with a short summary and what book
-     clubs and reviewers say that connects it to his current reading.
-   - **Sources**: a list of the pages used, with links.
-   These are our own words, so the file can be committed. Never paste reviews or
-   transcripts.
-5. **Add it to `picks.yaml`**, after the For Reflection pieces or wherever it reads best:
-   ```yaml
-   - title: "Book Club: <Book title>"
-     file: issues/<id>/bookclub.html
-     section: bookclub
-     author: Claude
-     note: One line on this week's angle.
-   ```
-
-**Book Club editions.** When Tom asks for Book Club pieces as a separate bonus, make
-them their own issue (next free `-N` suffix) with `edition: bookclub` at the top of its
-`picks.yaml`. It gets its own Kindle title (*Claude Mag Book Club · 2026 · Wk NN*) and a
-green-and-gold cover, so it sits apart from the weekly issues in his library.
+## Monthly journal (Tom's request)
+On the **last weekly run of each month** (the next Monday falls in a new month), also make
+that month's journal with the `journal` skill (`.claude/skills/journal/SKILL.md`), unless
+`issues/<YYYY>-M<MM>/sent.json` already exists.
 
 ## 3. When Tom replies
 1. Write `issues/<id>/picks.yaml`:

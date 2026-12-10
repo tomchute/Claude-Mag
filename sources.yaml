@@ -8,11 +8,16 @@
 # Substacks on their own domain (e.g. astralcodexten.com/feed) may still work as feeds.
 # Taste, trust levels and caveats per source live in interests.md.
 
-title_format: "Claude Mag · {year} · Wk {week:02d}"   # Kindle library title; keeps issues sorted together
+# Kindle titles. {num} is the issue number: the ISO week ("50"), with ad-hoc extras that week
+# as decimals ("50.1", "50.2"). It is also printed large on the cover.
+title_format: "{num} · Claude Mag · {year}"
 cover_subtitle: "Tom's Weekly Picks"                  # under the masthead on the cover; blank for none
 bookclub:             # Book Club editions (set `edition: bookclub` in picks.yaml): own title and cover
-  title_format: "Claude Mag Book Club · {year} · Wk {week:02d}"
+  title_format: "{num} · Claude Mag Book Club · {year}"
   cover_subtitle: "Reading companions"
+journal:              # monthly journal (issue id YYYY-Mmm, `edition: journal`): own title and cover
+  title_format: "CM Monthly Journal - {MON} {year}"
+  cover_subtitle: "Questions to sit with"
 lookback_days: 8      # how far back each Monday gather looks
 max_per_feed: 4       # newest N per feed
 

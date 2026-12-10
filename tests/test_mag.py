@@ -436,8 +436,8 @@ def test_bookclub_edition_has_its_own_title_and_cover():
     from mag.epub import make_cover
 
     cfg = config.load()
-    assert cfg.edition_title("2026-W50-3", "bookclub") == "Claude Mag Book Club · 2026 · Wk 50"
-    assert cfg.edition_title("2026-W50-3") == "Claude Mag · 2026 · Wk 50 (3)"
+    assert cfg.edition_title("2026-W50-3", "bookclub") == "50.2 · Claude Mag Book Club · 2026"
+    assert cfg.edition_title("2026-W50-3") == "50.2 · Claude Mag · 2026"
     weekly = Image.open(io.BytesIO(make_cover("t", "d", ["A"], "s")))
     club = Image.open(io.BytesIO(make_cover("t", "d", ["A"], "s", style="bookclub")))
     assert weekly.getpixel((800, 1300)) != club.getpixel((800, 1300))  # different paper colour
@@ -457,4 +457,29 @@ def test_build_report_carries_the_bookclub_title(tmp_path, monkeypatch):
     monkeypatch.setattr(config, "load", lambda *a, **k: cfg)
     cli.main(["build", "--issue", "2026-W50-3", "--out", str(tmp_path / "out")])
     report = json.loads((tmp_path / "out" / "build-report.json").read_text())
-    assert report["title"] == "Claude Mag Book Club · 2026 · Wk 50" and report["edition"] == "bookclub"
+    assert report["title"] == "50.2 · Claude Mag Book Club · 2026" and report["edition"] == "bookclub"
+
+
+def test_issue_numbers_and_titles():
+    from mag.util import issue_date_line, issue_number
+
+    cfg = config.load()
+    assert issue_number("2026-W50") == "50" and issue_number("2027-W03") == "03"
+    assert issue_number("2026-W50-2") == "50.1" and issue_number("2026-W50-4") == "50.3"
+    assert cfg.edition_title("2026-W50") == "50 · Claude Mag · 2026"
+    assert cfg.edition_title("2026-W51-2", "bookclub") == "51.1 · Claude Mag Book Club · 2026"
+    assert issue_number("2026-M12") == "DEC 2026"
+    assert cfg.edition_title("2026-M12", "journal") == "CM Monthly Journal - DEC 2026"
+    assert issue_date_line("2026-M12") == "December 2026"
+    assert issue_date_line("2026-W50") == "Week of 7 December 2026"
+
+
+def test_journal_cover_renders():
+    import io
+
+    from PIL import Image
+
+    from mag.epub import make_cover
+
+    png = make_cover("CM Monthly Journal - DEC 2026", "December 2026", ["Ten questions"], "Questions to sit with", style="journal", number="DEC 2026")
+    assert Image.open(io.BytesIO(png)).size == (1600, 2560)
