@@ -14,5 +14,6 @@ and the Book Club article never goes past these places (no spoilers).
 - *The Strength of the Few*, James Islington: finished by 2026-W50
 - *The Sun Also Rises*, Ernest Hemingway: finished by 2026-W50
 - *Get Rich or Get Lucky*: finished by 2026-W50
+- *The Agony of Eros*, Byung-Chul Han: Book Club 50.3 (2026-W50)
 
 ## History
