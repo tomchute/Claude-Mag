@@ -1,0 +1,16 @@
+{
+  "sent": "2026-12-10T07:13:16+00:00",
+  "issue": "2026-M12",
+  "edition": "journal",
+  "title": "CM Monthly Journal - DEC 2026",
+  "epub": "out/Claude-Mag-2026-M12.epub",
+  "articles": [
+    {
+      "title": "December: ten questions to sit with",
+      "section": "reflection",
+      "url": null,
+      "words": 792
+    }
+  ],
+  "failures": []
+}
