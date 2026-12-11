@@ -440,7 +440,7 @@ def test_bookclub_edition_has_its_own_title_and_cover():
     assert cfg.edition_title("2026-W50-3") == "50.2 · Claude Mag · 2026"
     weekly = Image.open(io.BytesIO(make_cover("t", "d", ["A"], "s")))
     club = Image.open(io.BytesIO(make_cover("t", "d", ["A"], "s", style="bookclub")))
-    assert weekly.getpixel((800, 1300)) != club.getpixel((800, 1300))  # different paper colour
+    assert weekly.getpixel((40, 1300)) != club.getpixel((40, 1300))  # different paper colour (left margin)
 
 
 def test_build_report_carries_the_bookclub_title(tmp_path, monkeypatch):
@@ -483,3 +483,17 @@ def test_journal_cover_renders():
 
     png = make_cover("CM Monthly Journal - DEC 2026", "December 2026", ["Ten questions"], "Questions to sit with", style="journal", number="DEC 2026")
     assert Image.open(io.BytesIO(png)).size == (1600, 2560)
+
+
+def test_cover_shows_the_illustration_not_a_contents_list():
+    import io
+
+    from PIL import Image
+
+    from mag.epub import ART_DIR, make_cover
+
+    assert {p.name for p in ART_DIR.glob("frog-*.png")} == {"frog-magazine.png", "frog-bookclub.png", "frog-journal.png"}
+    cover = Image.open(io.BytesIO(make_cover("t", "d", ["A headline"], "s", style="magazine", number="51")))
+    # Where headlines used to be there is now art: many distinct colours, not flat paper and ink.
+    colours = {cover.getpixel((x, y))[:3] for x in range(200, 1400, 15) for y in range(1300, 2200, 15)}
+    assert len(colours) > 200
