@@ -170,6 +170,8 @@ class Gmail:
 
     def by_message_id(self, message_id: str) -> EmailMessage | None:
         assert self._imap is not None
-        typ, data = self._imap.search(None, "HEADER", "Message-ID", message_id)
+        # imaplib sends arguments as-is, so quote the id (and drop characters that would break the quoting)
+        quoted = '"' + re.sub(r'["\\\r\n]', "", message_id) + '"'
+        typ, data = self._imap.search(None, "HEADER", "Message-ID", quoted)
         nums = (data[0] or b"").split()
         return self._fetch(nums[-1]) if nums else None

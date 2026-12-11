@@ -497,3 +497,17 @@ def test_cover_shows_the_illustration_not_a_contents_list():
     # Where headlines used to be there is now art: many distinct colours, not flat paper and ink.
     colours = {cover.getpixel((x, y))[:3] for x in range(200, 1400, 15) for y in range(1300, 2200, 15)}
     assert len(colours) > 200
+
+
+def test_message_id_is_quoted_for_imap_search():
+    from mag.gmail import Gmail
+
+    class FakeImap:
+        def search(self, charset, *criteria):
+            self.criteria = criteria
+            return "OK", [b""]
+
+    box = Gmail("u", "p", "label")
+    box._imap = FakeImap()
+    assert box.by_message_id('<abc "x"@mail.example.com>\r\n') is None
+    assert box._imap.criteria == ("HEADER", "Message-ID", '"<abc x@mail.example.com>"')

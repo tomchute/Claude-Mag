@@ -26,9 +26,6 @@ jobs:
     needs: test
     if: github.event_name != 'pull_request'
     runs-on: ubuntu-latest
-    env:
-      GMAIL_USER: ${{ secrets.GMAIL_USER }}
-      GMAIL_APP_PASSWORD: ${{ secrets.GMAIL_APP_PASSWORD }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -36,8 +33,14 @@ jobs:
       - run: pip install -r requirements-dev.txt
       - name: Gather (real feeds, Gmail label if secrets are set)
         # 30 days so the dry run usually has some newsletter emails to exercise extraction
+        env:
+          GMAIL_USER: ${{ secrets.GMAIL_USER }}
+          GMAIL_APP_PASSWORD: ${{ secrets.GMAIL_APP_PASSWORD }}
         run: python -m mag gather --out out/candidates.json --lookback 30
       - name: Build from the first 2 candidates per section
+        env:
+          GMAIL_USER: ${{ secrets.GMAIL_USER }}
+          GMAIL_APP_PASSWORD: ${{ secrets.GMAIL_APP_PASSWORD }}
         run: python -m mag build --candidates out/candidates.json --auto 2 --out out
       - name: Validate EPUB
         run: python -m epubcheck out/*.epub
