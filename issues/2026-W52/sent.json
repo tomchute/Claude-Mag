@@ -1,0 +1,82 @@
+{
+  "sent": "2026-12-22T08:59:51+00:00",
+  "issue": "2026-W52",
+  "edition": "magazine",
+  "title": "52 · Claude Mag · 2026",
+  "epub": "out/Claude-Mag-2026-W52.epub",
+  "articles": [
+    {
+      "title": "On The Performance of Healing",
+      "section": "substack",
+      "url": "https://open.substack.com/pub/toddbaratz/p/on-the-performance-of-healing",
+      "words": 2055
+    },
+    {
+      "title": "What a documentary about sex-crazed toads taught me about the end of the world",
+      "section": "substack",
+      "url": "https://open.substack.com/pub/post/p/what-a-documentary-about-sex-crazed",
+      "words": 2865
+    },
+    {
+      "title": "Why the holidays are so stressful for parents intending to separate",
+      "section": "relationships",
+      "url": "https://theconversation.com/why-the-holidays-are-so-stressful-for-parents-intending-to-separate-299238",
+      "words": 787
+    },
+    {
+      "title": "The Top 10 Insights From the “Science of a Meaningful Life” in 2026",
+      "section": "relationships",
+      "url": "https://greatergood.berkeley.edu/article/item/the_top_10_insights_from_the_science_of_a_meaningful_life_in_2026",
+      "words": 3629
+    },
+    {
+      "title": "The Top Six Insights for Parents and Families from the “Science of a Meaningful Life” in 2026",
+      "section": "relationships",
+      "url": "https://greatergood.berkeley.edu/article/item/the_top_six_insights_for_parents_and_families_from_the_science_of_a_meaningful_life_in_2026",
+      "words": 2212
+    },
+    {
+      "title": "The End Of Empathy",
+      "section": "mind",
+      "url": "https://www.noemamag.com/the-end-of-empathy",
+      "words": 7394
+    },
+    {
+      "title": "The afterlife of certainty",
+      "section": "mind",
+      "url": "https://aeon.co/essays/how-the-heavens-gate-cult-survived-its-own-mass-suicide",
+      "words": 4251
+    },
+    {
+      "title": "Notes on lucidity",
+      "section": "mind",
+      "url": "https://psyche.co/turning-points/my-lucid-dreaming-began-as-an-escape-but-morphed-into-a-trap",
+      "words": 1888
+    },
+    {
+      "title": "The ICC and the future reckoning for Trump, Putin and Netanyahu",
+      "section": "news",
+      "url": "https://www.thenewworld.co.uk/lucy-reade-the-icc-and-the-future-reckoning-for-trump-putin-and-netanyahu/",
+      "words": 1257
+    },
+    {
+      "title": "The stowaway who conquered the art world",
+      "section": "news",
+      "url": "https://www.thenewworld.co.uk/claudia-pritchard-the-stowaway-who-conquered-the-art-world/",
+      "words": 1569
+    },
+    {
+      "title": "The Gift of the Magi",
+      "section": "classics",
+      "url": "https://en.wikisource.org/wiki/The_Gift_of_the_Magi",
+      "words": 2105
+    },
+    {
+      "title": "How to get over 'never good enough': a practical guide",
+      "section": "reflection",
+      "url": "https://psyche.co/guides/how-to-get-over-never-good-enough-a-practical-guide",
+      "words": 3989
+    }
+  ],
+  "failures": []
+}
